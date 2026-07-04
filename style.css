@@ -1,0 +1,574 @@
+@import url('https://fonts.googleapis.com/css?family=Lobster');
+@import url('https://fonts.googleapis.com/css?family=Indie+Flower');
+
+* {
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: black;
+  background-image:
+    radial-gradient(white, rgba(255, 255, 255, .2) 2px, transparent 40px),
+    radial-gradient(white, rgba(255, 255, 255, .15) 1px, transparent 30px),
+    radial-gradient(white, rgba(255, 255, 255, .1) 2px, transparent 40px),
+    radial-gradient(rgba(255, 255, 255, .4), rgba(255, 255, 255, .1) 2px, transparent 30px);
+  background-size: 550px 550px, 350px 350px, 250px 250px, 150px 150px;
+  background-position: 0 0, 40px 60px, 130px 270px, 70px 100px;
+}
+
+#card-front {
+  background: linear-gradient(145deg, #2a1f3d 0%, #1a1a3e 50%, #0f2847 100%);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow:
+    0 0 30px rgba(100, 80, 200, 0.1),
+    0 30px 80px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+
+#card,
+#card-front,
+#card-inside {
+  height: 580px;
+}
+
+.wrap {
+  padding: 1.5em 2.5em;
+  height: 100%;
+}
+
+#card-front,
+#card-inside {
+  border-radius: 25px;
+  width: 50%;
+  -webkit-box-shadow: 2px 2px 30px rgba(0, 0, 0, 0.25), 0 0 1px rgba(0, 0, 0, 0.5);
+  box-shadow: 2px 2px 30px rgba(0, 0, 0, 0.25), 0 0 1px rgba(0, 0, 0, 0.5);
+  position: absolute;
+  left: 50%;
+}
+
+#card-inside .wrap {
+  background: #FFEFEF;
+  -webkit-box-shadow: inset 20px 0 50px rgba(0, 0, 0, 0.5);
+  box-shadow: inset 20px 0 50px rgba(0, 0, 0, 0.5);
+  overflow-y: auto;
+  max-height: 100%;
+  scrollbar-width: thin;
+  background-image:
+    linear-gradient(#eee .1em, transparent .1em);
+  background-size: 100% 1.2em;
+}
+
+#card {
+  width: min(960px, 92vw);
+  transform: none;
+  margin: auto;
+  -webkit-transform-style: preserve-3d;
+  transform-style: preserve-3d;
+  -webkit-perspective: 1000px;
+  perspective: 1000px;
+  -webkit-transform: translateX(-25%);
+  transform: translateX(-25%);
+  -webkit-transition: -webkit-transform 1s ease-in-out;
+  transition: -webkit-transform 1s ease-in-out;
+  transition: transform 1s ease-in-out;
+  transition: transform 1s ease-in-out, -webkit-transform 1s ease-in-out;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  left: 0;
+}
+
+#card h1 {
+  text-align: center;
+  font-family: 'Lobster', cursive;
+  font-style: italic;
+  font-size: 64px;
+  color: #e8efff;
+
+  text-shadow:
+    0 2px 0 rgba(0, 0, 0, 0.45),
+    0 6px 16px rgba(0, 0, 0, 0.35),
+    0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+#card-inside {
+  font-size: 1.3em;
+  line-height: 1.4;
+  font-family: 'Indie Flower', cursive;
+  color: #331717;
+  font-style: italic;
+  overflow: hidden;
+}
+
+p {
+  margin-top: 1em;
+}
+
+p:first-child {
+  margin-top: 0;
+}
+
+p.signed {
+  margin-top: 1em;
+  text-align: center;
+  font-family: 'Indie Flower', cursive;
+  font-weight: bold;
+  font-size: 0.75em;
+}
+
+#card-front {
+  background-color: #1b2a4a;
+  background-image: linear-gradient(145deg, #0f1b33 0%, #243a6b 55%, #3b5fbf 100%);
+  -webkit-transform-origin: left;
+  transform-origin: left;
+  -webkit-transition: -webkit-transform 1s linear;
+  transition: -webkit-transform 1s linear;
+  transition: transform 1s linear;
+  transition: transform 1s linear, -webkit-transform 1s linear;
+  position: relative;
+  -webkit-transform-style: preserve-3d;
+  transform-style: preserve-3d;
+  -webkit-perspective: 1000px;
+  perspective: 1000px;
+}
+
+#card-front:before {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: block;
+  background: radial-gradient(circle at top left, rgba(255, 255, 255, 0.12), transparent 45%);
+  -webkit-transform: translateZ(-1px);
+  transform: translateZ(-1px);
+}
+
+#card-front .wrap {
+  border-radius: 25px;
+  /* -webkit-transition: background 1s linear;
+  transition: background 1s linear;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden; */
+
+  background:
+    /* Cœurs principaux - Bleu nuit */
+    radial-gradient(circle closest-side at 60% 43%, #1a3a6a 26%, rgba(26, 58, 106, 0) 27%),
+    radial-gradient(circle closest-side at 40% 43%, #1a3a6a 26%, rgba(26, 58, 106, 0) 27%),
+    radial-gradient(circle closest-side at 42% 22%, #1c3d6d 43%, rgba(42, 90, 154, 0) 45%),
+    radial-gradient(circle closest-side at 58% 22%, #1c3d6d 43%, rgba(42, 90, 154, 0) 45%),
+    radial-gradient(circle closest-side at 50% 35%, #1c3d6d 32%, rgba(42, 90, 154, 0) 27%),
+
+    /* Cœurs secondaires - décalés pour créer un pattern */
+    radial-gradient(circle closest-side at 60% 43%, #1a3a6a 26%, rgba(26, 58, 106, 0) 27%) 50px 50px,
+    radial-gradient(circle closest-side at 40% 43%, #1a3a6a 26%, rgba(26, 58, 106, 0) 27%) 50px 50px,
+    radial-gradient(circle closest-side at 40% 22%, #1c3d6d 40%, rgba(42, 90, 154, 0) 45%) 52px 50px,
+    radial-gradient(circle closest-side at 60% 22%, #1c3d6d 40%, rgba(42, 90, 154, 0) 45%) 48px 50px,
+    radial-gradient(circle closest-side at 50% 35%, #1c3d6d 30%, rgba(42, 90, 154, 0) 37%) 50px 50px;
+
+  background-color: #1a3a6a;
+  background-size: 100px 100px;
+  border-style: outset;
+  border-width: thin;
+}
+
+#card-front button {
+  position: absolute;
+  bottom: 1em;
+  right: 1em;
+
+  background: none;
+  color: #eaf2ff;
+
+  border-radius: 50px;
+  font-family: 'Lobster', cursive;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.2em;
+
+  padding: 0.45em 0.9em;
+  border: none;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 8px 18px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+#card-front button:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 12px 24px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+#card-front button:focus {
+  background: rgb(71, 68, 255);
+}
+
+#close {
+  display: none;
+  background: none;
+  color: #FFF;
+  font-family: 'Lobster';
+  font-weight: bold;
+  text-align: center;
+  border: none;
+  cursor: pointer;
+}
+
+#card.open-fully {
+  -webkit-transform: translateX(0%);
+  transform: translateX(0%);
+}
+
+#card.open-fully #close,
+#card-open-half #close {
+  display: inline;
+}
+
+#card.open-fully #open {
+  display: none;
+}
+
+#card.open-half #card-front,
+#card.close-half #card-front {
+  -webkit-transform: rotateY(-90deg);
+  transform: rotateY(-90deg);
+}
+
+#card.open-half .shadow {
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+#card.open-fully #card-front,
+#card.close-half #card-front {
+  background: #FFEFEF;
+}
+
+#card.open-fully #card-front {
+  -webkit-transform: rotateY(-180deg);
+  transform: rotateY(-180deg);
+}
+
+#card.open-fully .shadow {
+  background-color: rgba(0, 0, 0, 0);
+}
+
+footer {
+  max-width: 500px;
+  margin: 40px auto;
+  font-family: 'Lobster', cursive;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #888;
+  text-align: center;
+}
+
+.cake_and_velas {
+  position: absolute;
+  /* bottom: 25%; */
+  left: 0;
+  right: 0;
+  overflow: hidden;
+}
+
+#cake {
+  display: block;
+  position: relative;
+  margin: -10em auto 0 auto;
+}
+
+.velas {
+  background: #ffffff;
+  border-radius: 10px;
+  position: absolute;
+  top: 228px;
+  left: 50%;
+  margin-left: -2.4px;
+  margin-top: -8.33333333px;
+  width: 5px;
+  height: 35px;
+  -webkit-transform: translateY(-300px);
+  transform: translateY(-300px);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  -webkit-animation: in 500ms 5s ease-out forwards;
+  animation: in 500ms 5s ease-out forwards;
+}
+
+.velas:after,
+.velas:before {
+  background: rgba(255, 0, 0, 0.4);
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 2.22222222px;
+}
+
+.velas:after {
+  top: 25%;
+  left: 0;
+}
+
+.velas:before {
+  top: 45%;
+  left: 0;
+}
+
+/* left candle */
+.v1 {
+  left: 45%;
+}
+
+/* middle candle */
+.v2 {
+  left: 50%;
+}
+
+/* right candle */
+.v3 {
+  left: 55%;
+}
+
+/* ============================================== Fire
+*/
+.fuego {
+  border-radius: 100%;
+  position: absolute;
+  top: -20px;
+  left: 50%;
+  margin-left: -2.6px;
+  width: 6.66666667px;
+  height: 18px;
+}
+
+.fuego:nth-child(1) {
+  -webkit-animation: fuego 2s 5.5s infinite;
+  animation: fuego 2s 5.5s infinite;
+}
+
+.fuego:nth-child(2) {
+  -webkit-animation: fuego 1.5s 5.5s infinite;
+  animation: fuego 1.5s 5.5s infinite;
+}
+
+.fuego:nth-child(3) {
+  -webkit-animation: fuego 1s 5.5s infinite;
+  animation: fuego 1s 5.5s infinite;
+}
+
+.fuego:nth-child(4) {
+  -webkit-animation: fuego 0.5s 5.5s infinite;
+  animation: fuego 0.5s 5.5s infinite;
+}
+
+.fuego:nth-child(5) {
+  -webkit-animation: fuego 0.2s 5.5s infinite;
+  animation: fuego 0.2s 5.5s infinite;
+}
+
+/* ============================================== Animation Fire
+*/
+@-webkit-keyframes fuego {
+
+  0%,
+  100% {
+    background: rgba(254, 248, 97, 0.5);
+    -webkit-box-shadow: 0 0 40px 10px rgba(248, 233, 209, 0.2);
+    box-shadow: 0 0 40px 10px rgba(248, 233, 209, 0.2);
+    -webkit-transform: translateY(0) scale(1);
+    transform: translateY(0) scale(1);
+  }
+
+  50% {
+    background: rgba(255, 50, 0, 0.1);
+    -webkit-box-shadow: 0 0 40px 20px rgba(248, 233, 209, 0.2);
+    box-shadow: 0 0 40px 20px rgba(248, 233, 209, 0.2);
+    -webkit-transform: translateY(-20px) scale(0);
+    transform: translateY(-20px) scale(0);
+  }
+}
+
+@keyframes fuego {
+
+  0%,
+  100% {
+    background: rgba(254, 248, 97, 0.5);
+    -webkit-box-shadow: 0 0 40px 10px rgba(248, 233, 209, 0.2);
+    box-shadow: 0 0 40px 10px rgba(248, 233, 209, 0.2);
+    -webkit-transform: translateY(0) scale(1);
+    transform: translateY(0) scale(1);
+  }
+
+  50% {
+    background: rgba(255, 50, 0, 0.1);
+    -webkit-box-shadow: 0 0 40px 20px rgba(248, 233, 209, 0.2);
+    box-shadow: 0 0 40px 20px rgba(248, 233, 209, 0.2);
+    -webkit-transform: translateY(-20px) scale(0);
+    transform: translateY(-20px) scale(0);
+  }
+}
+
+@-webkit-keyframes in {
+  to {
+    -webkit-transform: translateY(0);
+    transform: translateY(0);
+  }
+}
+
+@keyframes in {
+  to {
+    -webkit-transform: translateY(0);
+    transform: translateY(0);
+  }
+}
+
+.text {
+  color: #8b6a60;
+  font-family: 'Indie Flower', cursive;
+  font-weight: 300;
+  font-style: italic;
+  text-align: center;
+}
+
+.text h1 {
+  font-size: 1.4em;
+}
+
+.card-front_inside {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 70%;
+  width: 80%;
+  margin: auto;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  -webkit-transform: translateZ(-1px) rotateY(180deg);
+  transform: translateZ(-1px) rotateY(180deg);
+  background-color: #ffefef;
+}
+
+.shadow {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  -webkit-transform: translateZ(-2px) rotateY(180deg);
+  transform: translateZ(-2px) rotateY(180deg);
+  pointer-events: none;
+  -webkit-transition: background 1s linear;
+  transition: background 1s linear;
+}
+
+.wishesFont {
+  font-family: 'Indie Flower', cursive;
+  font-weight: 800;
+}
+
+@-webkit-keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+
+
+
+/* MOBILE LAYOUT FIX */
+@media (max-width: 768px) {
+
+  body {
+    overflow-x: hidden;
+  }
+
+  #card {
+    width: 90%;
+    height: 100vh;
+    transform: none;
+    position: relative;
+    perspective: 2000px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  #card-front,
+  #card-inside {
+    width: 100%;
+    height: 85vh;
+    left: 0;
+    position: absolute;
+  }
+
+  #card h1 {
+    font-size: 42px;
+    margin-top: 20px;
+  }
+
+  #card-inside .wrap {
+    padding: 1em;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  .wrap {
+    padding: 1em;
+  }
+
+  .cake_and_velas {
+    transform: scale(0.85);
+    transform-origin: center;
+  }
+
+  #card-front button {
+    font-size: 1em;
+    right: 10px;
+    bottom: 10px;
+  }
+
+  #open,
+  #close {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 999;
+  }
+
+  #close {
+    right: 80px;
+  }
+}
+
+/* prevent sideways scroll on animations */
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
